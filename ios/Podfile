@@ -14,6 +14,35 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
+def apply_fmt_xcode_consteval_fix(installer)
+  installer.pods_project.targets.each do |target|
+    next unless target.name == 'fmt'
+
+    target.build_configurations.each do |config|
+      config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+    end
+  end
+
+  Dir.glob(File.join(installer.sandbox.root.to_s, 'Target Support Files', 'fmt', 'fmt.*.xcconfig')).each do |xcconfig|
+    contents = File.read(xcconfig)
+    patched = contents.gsub(/CLANG_CXX_LANGUAGE_STANDARD = c\+\+20/, 'CLANG_CXX_LANGUAGE_STANDARD = c++17')
+    next if patched == contents
+
+    File.chmod(0o644, xcconfig)
+    File.write(xcconfig, patched)
+  end
+
+  fmt_base_header = File.join(installer.sandbox.root.to_s, 'fmt', 'include', 'fmt', 'base.h')
+  return unless File.exist?(fmt_base_header)
+
+  contents = File.read(fmt_base_header)
+  patched = contents.gsub(/#\s*define FMT_USE_CONSTEVAL 1/, '#  define FMT_USE_CONSTEVAL 0')
+  if patched != contents
+    File.chmod(0o644, fmt_base_header)
+    File.write(fmt_base_header, patched)
+  end
+end
+
 target 'SkyCityCasinoAccessApp' do
   config = use_native_modules!
 
@@ -31,5 +60,6 @@ target 'SkyCityCasinoAccessApp' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+    apply_fmt_xcode_consteval_fix(installer)
   end
 end
