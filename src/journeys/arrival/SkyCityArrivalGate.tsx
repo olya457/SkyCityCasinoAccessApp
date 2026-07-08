@@ -10,14 +10,14 @@ import {
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {assets} from '../assets';
-import {colors, typography} from '../constants/theme';
-import {getStoredItem, storageKeys} from '../storage/persistence';
-import type {RootStackParamList} from '../navigation/types';
+import {assets} from '../../mediaVault/assetManifest';
+import {colors, typography} from '../../visualSystem/nightGoldPalette';
+import {getStoredItem, storageKeys} from '../../localMemory/deviceVault';
+import type {RootStackParamList} from '../../wayfinding/routeLedger';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
+type Props = NativeStackScreenProps<RootStackParamList, 'ArrivalGate'>;
 
-function SplashScreen({navigation}: Props): React.JSX.Element {
+function SkyCityArrivalGate({navigation}: Props): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const glow = useRef(new Animated.Value(0.48)).current;
   const scale = useRef(new Animated.Value(0.94)).current;
@@ -35,7 +35,7 @@ function SplashScreen({navigation}: Props): React.JSX.Element {
 
     const timer = setTimeout(async () => {
       const seen = await getStoredItem(storageKeys.onboardingSeen, false);
-      navigation.replace(seen ? 'MainTabs' : 'Onboarding');
+      navigation.replace(seen ? 'ConciergeTabs' : 'WelcomeTour');
     }, 5000);
 
     return () => clearTimeout(timer);
@@ -128,4 +128,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SplashScreen;
+export default SkyCityArrivalGate;

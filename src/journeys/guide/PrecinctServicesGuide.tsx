@@ -1,19 +1,19 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {Card, InfoRow, Screen, SectionTitle} from '../components/ui';
-import {colors, typography} from '../constants/theme';
-import {guideServices, skyCityGuide} from '../data/catalog';
-import type {ServicesStackParamList} from '../navigation/types';
+import {Card, InfoRow, Screen, SectionTitle} from '../../conciergeKit/conciergePrimitives';
+import {colors, typography} from '../../visualSystem/nightGoldPalette';
+import {guideServices, skyCityGuide} from '../../precinctIntel/skyCityGuidebook';
+import type {ServicesStackParamList} from '../../wayfinding/routeLedger';
 
-type ServicesProps = NativeStackScreenProps<ServicesStackParamList, 'ServicesMain'>;
-type ServiceDetailProps = NativeStackScreenProps<ServicesStackParamList, 'ServiceDetail'>;
+type ServicesProps = NativeStackScreenProps<ServicesStackParamList, 'GuideDirectory'>;
+type GuideHighlightProps = NativeStackScreenProps<ServicesStackParamList, 'GuideHighlight'>;
 
 function getService(serviceId: string) {
   return guideServices.find(service => service.id === serviceId) || guideServices[0];
 }
 
-export function ServicesScreen({navigation}: ServicesProps): React.JSX.Element {
+export function PrecinctServicesDirectory({navigation}: ServicesProps): React.JSX.Element {
   return (
     <Screen safeTop>
       <SectionTitle eyebrow="SkyCity Guide" title="Services & Highlights" />
@@ -24,7 +24,7 @@ export function ServicesScreen({navigation}: ServicesProps): React.JSX.Element {
       {guideServices.map(service => (
         <Pressable
           key={service.id}
-          onPress={() => navigation.navigate('ServiceDetail', {serviceId: service.id})}>
+          onPress={() => navigation.navigate('GuideHighlight', {serviceId: service.id})}>
           <Card style={styles.serviceCard}>
             <Text style={styles.serviceIcon}>{service.icon}</Text>
             <View style={styles.serviceCopy}>
@@ -39,7 +39,7 @@ export function ServicesScreen({navigation}: ServicesProps): React.JSX.Element {
   );
 }
 
-export function ServiceDetailScreen({route}: ServiceDetailProps): React.JSX.Element {
+export function GuideHighlightArticle({route}: GuideHighlightProps): React.JSX.Element {
   const service = getService(route.params.serviceId);
 
   return (

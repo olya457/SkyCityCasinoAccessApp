@@ -12,15 +12,15 @@ import {
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {onboardingSlides} from '../data/catalog';
-import {colors, spacing, typography} from '../constants/theme';
-import {Button} from '../components/ui';
-import {setStoredItem, storageKeys} from '../storage/persistence';
-import type {RootStackParamList} from '../navigation/types';
+import {onboardingSlides} from '../../precinctIntel/skyCityGuidebook';
+import {colors, spacing, typography} from '../../visualSystem/nightGoldPalette';
+import {Button} from '../../conciergeKit/conciergePrimitives';
+import {setStoredItem, storageKeys} from '../../localMemory/deviceVault';
+import type {RootStackParamList} from '../../wayfinding/routeLedger';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding'>;
+type Props = NativeStackScreenProps<RootStackParamList, 'WelcomeTour'>;
 
-function OnboardingScreen({navigation}: Props): React.JSX.Element {
+function PrecinctWelcomeCarousel({navigation}: Props): React.JSX.Element {
   const [index, setIndex] = useState(0);
   const insets = useSafeAreaInsets();
   const {height, width} = useWindowDimensions();
@@ -34,7 +34,7 @@ function OnboardingScreen({navigation}: Props): React.JSX.Element {
   const finish = async () => {
     Vibration.vibrate(8);
     await setStoredItem(storageKeys.onboardingSeen, true);
-    navigation.reset({index: 0, routes: [{name: 'MainTabs'}]});
+    navigation.reset({index: 0, routes: [{name: 'ConciergeTabs'}]});
   };
 
   const next = () => {
@@ -141,4 +141,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default OnboardingScreen;
+export default PrecinctWelcomeCarousel;

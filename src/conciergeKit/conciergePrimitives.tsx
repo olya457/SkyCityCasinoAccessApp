@@ -17,7 +17,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {colors, shadow, spacing, typography} from '../constants/theme';
+import {colors, shadow, spacing, typography} from '../visualSystem/nightGoldPalette';
 
 type ScreenProps = {
   children: ReactNode;

@@ -1,5 +1,5 @@
-import {assets} from '../assets';
-import type {DiningItem, DiningVenue, GuideService, HotelEvent} from '../types/app';
+import {assets} from '../mediaVault/assetManifest';
+import type {DiningItem, DiningVenue, GuideService, HotelEvent} from '../domainLedger/guideModels';
 
 export const skyCityGuide = {
   name: 'SkyCity Auckland',

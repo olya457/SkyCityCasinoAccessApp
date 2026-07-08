@@ -1,17 +1,17 @@
 import React, {useMemo, useState} from 'react';
 import {Alert, Pressable, StyleSheet, Text, Vibration, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {Button, Card, HeroImage, InfoRow, Screen, SectionTitle} from '../components/ui';
-import {colors, typography} from '../constants/theme';
-import {eventList} from '../data/catalog';
-import {getStoredItem, setStoredItem, storageKeys} from '../storage/persistence';
-import type {EventsStackParamList} from '../navigation/types';
-import type {EventReservation} from '../types/app';
+import {Button, Card, HeroImage, InfoRow, Screen, SectionTitle} from '../../conciergeKit/conciergePrimitives';
+import {colors, typography} from '../../visualSystem/nightGoldPalette';
+import {eventList} from '../../precinctIntel/skyCityGuidebook';
+import {getStoredItem, setStoredItem, storageKeys} from '../../localMemory/deviceVault';
+import type {EventsStackParamList} from '../../wayfinding/routeLedger';
+import type {EventReservation} from '../../domainLedger/guideModels';
 
-type EventsProps = NativeStackScreenProps<EventsStackParamList, 'EventsMain'>;
-type EventDetailProps = NativeStackScreenProps<EventsStackParamList, 'EventDetail'>;
-type EventReserveProps = NativeStackScreenProps<EventsStackParamList, 'EventReserve'>;
-type EventSuccessProps = NativeStackScreenProps<EventsStackParamList, 'EventSuccess'>;
+type EventsProps = NativeStackScreenProps<EventsStackParamList, 'ExperienceBoard'>;
+type ExperienceDetailProps = NativeStackScreenProps<EventsStackParamList, 'ExperienceDetail'>;
+type ExperiencePlannerProps = NativeStackScreenProps<EventsStackParamList, 'ExperiencePlanner'>;
+type ExperienceSavedProps = NativeStackScreenProps<EventsStackParamList, 'ExperienceSaved'>;
 type PlanField = 'guestCount' | 'notes';
 type KeyboardMode = 'numeric' | 'text';
 
@@ -157,14 +157,14 @@ function CompactKeyboard({
   );
 }
 
-export function EventsScreen({navigation}: EventsProps): React.JSX.Element {
+export function ExperienceBoard({navigation}: EventsProps): React.JSX.Element {
   return (
     <Screen safeTop>
       <SectionTitle eyebrow="SkyCity Auckland" title="Explore & What’s On" />
       {eventList.map(event => (
         <Pressable
           key={event.id}
-          onPress={() => navigation.navigate('EventDetail', {eventId: event.id})}>
+          onPress={() => navigation.navigate('ExperienceDetail', {eventId: event.id})}>
           <Card style={styles.eventCard}>
             <HeroImage image={event.image} height={172}>
               <Text style={styles.eventEmoji}>{event.emoji}</Text>
@@ -175,7 +175,7 @@ export function EventsScreen({navigation}: EventsProps): React.JSX.Element {
               <Text style={styles.cardDescription}>{event.shortDescription}</Text>
               <Button
                 title="Save to Plan"
-                onPress={() => navigation.navigate('EventReserve', {eventId: event.id})}
+                onPress={() => navigation.navigate('ExperiencePlanner', {eventId: event.id})}
                 style={styles.inlineButton}
               />
             </View>
@@ -186,7 +186,7 @@ export function EventsScreen({navigation}: EventsProps): React.JSX.Element {
   );
 }
 
-export function EventDetailScreen({navigation, route}: EventDetailProps): React.JSX.Element {
+export function ExperienceDetailArticle({navigation, route}: ExperienceDetailProps): React.JSX.Element {
   const event = getEvent(route.params.eventId);
 
   return (
@@ -204,12 +204,12 @@ export function EventDetailScreen({navigation, route}: EventDetailProps): React.
       <Card>
         <Text style={styles.description}>{event.description}</Text>
       </Card>
-      <Button title="Save to Travel Plan" onPress={() => navigation.navigate('EventReserve', {eventId: event.id})} />
+      <Button title="Save to Travel Plan" onPress={() => navigation.navigate('ExperiencePlanner', {eventId: event.id})} />
     </Screen>
   );
 }
 
-export function EventReserveScreen({navigation, route}: EventReserveProps): React.JSX.Element {
+export function ExperiencePlanner({navigation, route}: ExperiencePlannerProps): React.JSX.Element {
   const event = getEvent(route.params.eventId);
   const [guestCount, setGuestCount] = useState('2');
   const [notes, setNotes] = useState('');
@@ -272,7 +272,7 @@ export function EventReserveScreen({navigation, route}: EventReserveProps): Reac
       notes: notes.trim(),
     };
     await setStoredItem(storageKeys.eventReservations, [...existing, reservation]);
-    navigation.replace('EventSuccess', {reservationId: reservation.id});
+    navigation.replace('ExperienceSaved', {reservationId: reservation.id});
   };
 
   return (
@@ -313,7 +313,7 @@ export function EventReserveScreen({navigation, route}: EventReserveProps): Reac
   );
 }
 
-export function EventSuccessScreen({route}: EventSuccessProps): React.JSX.Element {
+export function ExperienceSavedReceipt({route}: ExperienceSavedProps): React.JSX.Element {
   const [reservations, setReservations] = useState<EventReservation[]>([]);
 
   React.useEffect(() => {

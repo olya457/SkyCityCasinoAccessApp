@@ -1,21 +1,21 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {assets} from '../assets';
-import {colors, typography} from '../constants/theme';
-import {Button, Card, HeroImage, InfoRow, QRPattern, Screen, SectionTitle} from '../components/ui';
-import {guideServices, skyCityGuide} from '../data/catalog';
-import type {HomeStackParamList} from '../navigation/types';
+import {assets} from '../../mediaVault/assetManifest';
+import {colors, typography} from '../../visualSystem/nightGoldPalette';
+import {Button, Card, HeroImage, InfoRow, QRPattern, Screen, SectionTitle} from '../../conciergeKit/conciergePrimitives';
+import {guideServices, skyCityGuide} from '../../precinctIntel/skyCityGuidebook';
+import type {HomeStackParamList} from '../../wayfinding/routeLedger';
 
-type Props = NativeStackScreenProps<HomeStackParamList, 'HomeMain'>;
+type Props = NativeStackScreenProps<HomeStackParamList, 'PrecinctHome'>;
 
-function HomeScreen({navigation}: Props): React.JSX.Element {
+function PrecinctHub({navigation}: Props): React.JSX.Element {
   return (
     <Screen safeTop>
       <HeroImage image={assets.hotel.verticalTower} height={264}>
         <Text style={styles.heroTitle}>SkyCity Auckland</Text>
         <Text style={styles.heroSubtitle}>Casino, Sky Tower, hotels, dining and city experiences in one precinct.</Text>
-        <Button title="Open Guide Card" onPress={() => navigation.navigate('GuestPass')} style={styles.heroButton} />
+        <Button title="Open Guide Card" onPress={() => navigation.navigate('DigitalGuideCard')} style={styles.heroButton} />
       </HeroImage>
 
       <SectionTitle eyebrow="Visitor Essentials" title="Guide Card" />
@@ -159,4 +159,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HomeScreen;
+export default PrecinctHub;

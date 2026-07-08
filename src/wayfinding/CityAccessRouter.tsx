@@ -9,30 +9,30 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import type {NativeStackNavigationOptions} from '@react-navigation/native-stack';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {colors, shadow, spacing} from '../constants/theme';
-import SplashScreen from '../screens/SplashScreen';
-import OnboardingScreen from '../screens/OnboardingScreen';
-import HomeScreen from '../screens/HomeScreen';
-import GuestPassScreen from '../screens/GuestPassScreen';
+import {colors, shadow, spacing} from '../visualSystem/nightGoldPalette';
+import SkyCityArrivalGate from '../journeys/arrival/SkyCityArrivalGate';
+import PrecinctWelcomeCarousel from '../journeys/welcome/PrecinctWelcomeCarousel';
+import PrecinctHub from '../journeys/home/PrecinctHub';
+import DigitalGuideCard from '../journeys/home/DigitalGuideCard';
 import {
-  ServiceDetailScreen,
-  ServicesScreen,
-} from '../screens/RoomRequestsScreen';
+  GuideHighlightArticle,
+  PrecinctServicesDirectory,
+} from '../journeys/guide/PrecinctServicesGuide';
 import {
-  EventDetailScreen,
-  EventReserveScreen,
-  EventsScreen,
-  EventSuccessScreen,
-} from '../screens/EventsScreen';
+  ExperienceBoard,
+  ExperienceDetailArticle,
+  ExperiencePlanner,
+  ExperienceSavedReceipt,
+} from '../journeys/experiences/WhatsOnJourney';
 import {
-  ParkingDetailsScreen,
-  ParkingReserveScreen,
-  ParkingScreen,
-} from '../screens/ParkingScreen';
+  ArrivalPlanner,
+  ParkingBookingFlow,
+  ParkingConfirmationNote,
+} from '../journeys/visit/ArrivalParkingPlanner';
 import {
-  DiningScreen,
-  FoodDetailScreen,
-} from '../screens/DiningScreen';
+  FederalDiningBoard,
+  VenueDetailArticle,
+} from '../journeys/dining/FederalDiningGuide';
 import type {
   DiningStackParamList,
   EventsStackParamList,
@@ -41,7 +41,7 @@ import type {
   ParkingStackParamList,
   RootStackParamList,
   ServicesStackParamList,
-} from './types';
+} from './routeLedger';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 const Tabs = createBottomTabNavigator<MainTabParamList>();
@@ -93,9 +93,9 @@ function getDetailHeaderOptions(navigation: {
   goBack: () => void;
 }): NativeStackNavigationOptions {
   return {
-  title: '',
-  headerTitle: '',
-  headerBackVisible: false,
+    title: '',
+    headerTitle: '',
+    headerBackVisible: false,
     headerLeft: () => (
       <HeaderBackButton
         onPress={() => {
@@ -111,8 +111,8 @@ function getDetailHeaderOptions(navigation: {
 function HomeNavigator(): React.JSX.Element {
   return (
     <HomeStack.Navigator screenOptions={stackOptions}>
-      <HomeStack.Screen name="HomeMain" component={HomeScreen} options={{headerShown: false}} />
-      <HomeStack.Screen name="GuestPass" component={GuestPassScreen} options={{headerShown: false}} />
+      <HomeStack.Screen name="PrecinctHome" component={PrecinctHub} options={{headerShown: false}} />
+      <HomeStack.Screen name="DigitalGuideCard" component={DigitalGuideCard} options={{headerShown: false}} />
     </HomeStack.Navigator>
   );
 }
@@ -120,10 +120,10 @@ function HomeNavigator(): React.JSX.Element {
 function ServicesNavigator(): React.JSX.Element {
   return (
     <ServicesStack.Navigator screenOptions={stackOptions}>
-      <ServicesStack.Screen name="ServicesMain" component={ServicesScreen} options={{headerShown: false}} />
+      <ServicesStack.Screen name="GuideDirectory" component={PrecinctServicesDirectory} options={{headerShown: false}} />
       <ServicesStack.Screen
-        name="ServiceDetail"
-        component={ServiceDetailScreen}
+        name="GuideHighlight"
+        component={GuideHighlightArticle}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
     </ServicesStack.Navigator>
@@ -133,20 +133,20 @@ function ServicesNavigator(): React.JSX.Element {
 function EventsNavigator(): React.JSX.Element {
   return (
     <EventsStack.Navigator screenOptions={stackOptions}>
-      <EventsStack.Screen name="EventsMain" component={EventsScreen} options={{headerShown: false}} />
+      <EventsStack.Screen name="ExperienceBoard" component={ExperienceBoard} options={{headerShown: false}} />
       <EventsStack.Screen
-        name="EventDetail"
-        component={EventDetailScreen}
+        name="ExperienceDetail"
+        component={ExperienceDetailArticle}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
       <EventsStack.Screen
-        name="EventReserve"
-        component={EventReserveScreen}
+        name="ExperiencePlanner"
+        component={ExperiencePlanner}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
       <EventsStack.Screen
-        name="EventSuccess"
-        component={EventSuccessScreen}
+        name="ExperienceSaved"
+        component={ExperienceSavedReceipt}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
     </EventsStack.Navigator>
@@ -156,15 +156,15 @@ function EventsNavigator(): React.JSX.Element {
 function ParkingNavigator(): React.JSX.Element {
   return (
     <ParkingStack.Navigator screenOptions={stackOptions}>
-      <ParkingStack.Screen name="ParkingMain" component={ParkingScreen} options={{headerShown: false}} />
+      <ParkingStack.Screen name="ArrivalPlanner" component={ArrivalPlanner} options={{headerShown: false}} />
       <ParkingStack.Screen
-        name="ParkingReserve"
-        component={ParkingReserveScreen}
+        name="ParkingBooking"
+        component={ParkingBookingFlow}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
       <ParkingStack.Screen
-        name="ParkingDetails"
-        component={ParkingDetailsScreen}
+        name="ParkingConfirmation"
+        component={ParkingConfirmationNote}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
     </ParkingStack.Navigator>
@@ -174,10 +174,10 @@ function ParkingNavigator(): React.JSX.Element {
 function DiningNavigator(): React.JSX.Element {
   return (
     <DiningStack.Navigator screenOptions={stackOptions}>
-      <DiningStack.Screen name="DiningMain" component={DiningScreen} options={{headerShown: false}} />
+      <DiningStack.Screen name="FederalDining" component={FederalDiningBoard} options={{headerShown: false}} />
       <DiningStack.Screen
-        name="FoodDetail"
-        component={FoodDetailScreen}
+        name="VenueDetail"
+        component={VenueDetailArticle}
         options={({navigation}) => getDetailHeaderOptions(navigation)}
       />
     </DiningStack.Navigator>
@@ -212,7 +212,7 @@ function DiningTabIcon({focused}: {focused: boolean}): React.JSX.Element {
   return <TabIcon focused={focused} emoji="🍽️" />;
 }
 
-function MainTabs(): React.JSX.Element {
+function ConciergeTabShell(): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const bottom = Platform.OS === 'ios' ? spacing.tabBottom : Math.max(insets.bottom, spacing.tabBottom);
 
@@ -222,7 +222,7 @@ function MainTabs(): React.JSX.Element {
         headerShown: false,
         tabBarShowLabel: false,
         tabBarStyle:
-          route.name === 'HomeTab' && getFocusedRouteNameFromRoute(route) === 'GuestPass'
+          route.name === 'HomeTab' && getFocusedRouteNameFromRoute(route) === 'DigitalGuideCard'
             ? styles.tabBarHidden
             : [styles.tabBar, {bottom}],
         tabBarItemStyle: styles.tabItem,
@@ -237,13 +237,13 @@ function MainTabs(): React.JSX.Element {
   );
 }
 
-function AppNavigator(): React.JSX.Element {
+function CityAccessRouter(): React.JSX.Element {
   return (
     <NavigationContainer theme={navigationTheme}>
       <RootStack.Navigator screenOptions={{headerShown: false, contentStyle: {backgroundColor: colors.black}}}>
-        <RootStack.Screen name="Splash" component={SplashScreen} />
-        <RootStack.Screen name="Onboarding" component={OnboardingScreen} />
-        <RootStack.Screen name="MainTabs" component={MainTabs} />
+        <RootStack.Screen name="ArrivalGate" component={SkyCityArrivalGate} />
+        <RootStack.Screen name="WelcomeTour" component={PrecinctWelcomeCarousel} />
+        <RootStack.Screen name="ConciergeTabs" component={ConciergeTabShell} />
       </RootStack.Navigator>
     </NavigationContainer>
   );
@@ -305,4 +305,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AppNavigator;
+export default CityAccessRouter;

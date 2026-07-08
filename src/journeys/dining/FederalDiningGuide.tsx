@@ -8,21 +8,21 @@ import {
   Screen,
   SectionTitle,
   SegmentedControl,
-} from '../components/ui';
-import {colors, typography} from '../constants/theme';
-import {diningCategories, diningVenues} from '../data/catalog';
-import type {DiningStackParamList} from '../navigation/types';
-import type {DiningVenue} from '../types/app';
+} from '../../conciergeKit/conciergePrimitives';
+import {colors, typography} from '../../visualSystem/nightGoldPalette';
+import {diningCategories, diningVenues} from '../../precinctIntel/skyCityGuidebook';
+import type {DiningStackParamList} from '../../wayfinding/routeLedger';
+import type {DiningVenue} from '../../domainLedger/guideModels';
 
-type DiningProps = NativeStackScreenProps<DiningStackParamList, 'DiningMain'>;
-type DetailProps = NativeStackScreenProps<DiningStackParamList, 'FoodDetail'>;
+type DiningProps = NativeStackScreenProps<DiningStackParamList, 'FederalDining'>;
+type DetailProps = NativeStackScreenProps<DiningStackParamList, 'VenueDetail'>;
 type DiningCategory = (typeof diningCategories)[number];
 
 function getVenue(venueId: string): DiningVenue {
   return diningVenues.find(item => item.id === venueId) || diningVenues[0];
 }
 
-export function DiningScreen({navigation}: DiningProps): React.JSX.Element {
+export function FederalDiningBoard({navigation}: DiningProps): React.JSX.Element {
   const [category, setCategory] = useState<DiningCategory>('Restaurants');
   const visibleItems = diningVenues.filter(item => item.category === category);
 
@@ -39,7 +39,7 @@ export function DiningScreen({navigation}: DiningProps): React.JSX.Element {
       {visibleItems.map(venue => (
         <Pressable
           key={venue.id}
-          onPress={() => navigation.navigate('FoodDetail', {dishId: venue.id})}>
+          onPress={() => navigation.navigate('VenueDetail', {dishId: venue.id})}>
           <Card style={styles.foodCard}>
             <InlineImage image={venue.image} height={168} />
             <View style={styles.foodCopy}>
@@ -55,7 +55,7 @@ export function DiningScreen({navigation}: DiningProps): React.JSX.Element {
   );
 }
 
-export function FoodDetailScreen({route}: DetailProps): React.JSX.Element {
+export function VenueDetailArticle({route}: DetailProps): React.JSX.Element {
   const venue = getVenue(route.params.dishId);
 
   return (

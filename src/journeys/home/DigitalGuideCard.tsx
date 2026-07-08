@@ -11,18 +11,18 @@ import {
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {Button, QRPattern} from '../components/ui';
-import {colors, spacing, typography} from '../constants/theme';
-import {skyCityGuide} from '../data/catalog';
-import type {HomeStackParamList} from '../navigation/types';
+import {Button, QRPattern} from '../../conciergeKit/conciergePrimitives';
+import {colors, spacing, typography} from '../../visualSystem/nightGoldPalette';
+import {skyCityGuide} from '../../precinctIntel/skyCityGuidebook';
+import type {HomeStackParamList} from '../../wayfinding/routeLedger';
 
-type Props = NativeStackScreenProps<HomeStackParamList, 'GuestPass'>;
+type Props = NativeStackScreenProps<HomeStackParamList, 'DigitalGuideCard'>;
 
 type BrightnessModule = {
   setBrightness?: (value: number) => Promise<void> | void;
 };
 
-function GuestPassScreen({navigation}: Props): React.JSX.Element {
+function DigitalGuideCard({navigation}: Props): React.JSX.Element {
   const [boosted, setBoosted] = useState(false);
   const insets = useSafeAreaInsets();
   const top = Platform.OS === 'android' ? Math.max(insets.top, 30) : insets.top;
@@ -125,4 +125,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default GuestPassScreen;
+export default DigitalGuideCard;

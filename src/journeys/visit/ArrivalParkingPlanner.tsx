@@ -2,16 +2,16 @@ import React, {useCallback, useMemo, useState} from 'react';
 import {Alert, Pressable, StyleSheet, Text, Vibration, View} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {Button, Card, InfoRow, Screen, SectionTitle, SegmentedControl} from '../components/ui';
-import {colors, typography} from '../constants/theme';
-import {parkingFloors, parkingSpaces, skyCityGuide, visitDirections} from '../data/catalog';
-import {getStoredItem, setStoredItem, storageKeys} from '../storage/persistence';
-import type {ParkingStackParamList} from '../navigation/types';
-import type {ParkingReservation} from '../types/app';
+import {Button, Card, InfoRow, Screen, SectionTitle, SegmentedControl} from '../../conciergeKit/conciergePrimitives';
+import {colors, typography} from '../../visualSystem/nightGoldPalette';
+import {parkingFloors, parkingSpaces, skyCityGuide, visitDirections} from '../../precinctIntel/skyCityGuidebook';
+import {getStoredItem, setStoredItem, storageKeys} from '../../localMemory/deviceVault';
+import type {ParkingStackParamList} from '../../wayfinding/routeLedger';
+import type {ParkingReservation} from '../../domainLedger/guideModels';
 
-type ParkingProps = NativeStackScreenProps<ParkingStackParamList, 'ParkingMain'>;
-type ReserveProps = NativeStackScreenProps<ParkingStackParamList, 'ParkingReserve'>;
-type DetailsProps = NativeStackScreenProps<ParkingStackParamList, 'ParkingDetails'>;
+type ParkingProps = NativeStackScreenProps<ParkingStackParamList, 'ArrivalPlanner'>;
+type ReserveProps = NativeStackScreenProps<ParkingStackParamList, 'ParkingBooking'>;
+type DetailsProps = NativeStackScreenProps<ParkingStackParamList, 'ParkingConfirmation'>;
 type Floor = (typeof parkingFloors)[number];
 type ParkingTab = 'Directions' | 'Parking Map' | 'Saved Parking';
 type ParkingInputField = 'startDate' | 'startTime' | 'endDate' | 'endTime' | 'vehicleNotes';
@@ -174,7 +174,7 @@ function ParkingCompactKeyboard({
   );
 }
 
-export function ParkingScreen({navigation}: ParkingProps): React.JSX.Element {
+export function ArrivalPlanner({navigation}: ParkingProps): React.JSX.Element {
   const [activeTab, setActiveTab] = useState<ParkingTab>('Directions');
   const [floor, setFloor] = useState<Floor>('Floor 1');
   const [reservations, setReservations] = useState<ParkingReservation[]>([]);
@@ -250,7 +250,7 @@ export function ParkingScreen({navigation}: ParkingProps): React.JSX.Element {
                   <Pressable
                     key={spot.id}
                     disabled={!available}
-                    onPress={() => navigation.navigate('ParkingReserve', {floor, spot: spot.id})}
+                    onPress={() => navigation.navigate('ParkingBooking', {floor, spot: spot.id})}
                     style={[
                       styles.spot,
                       status === 'available' && styles.spotAvailable,
@@ -292,8 +292,8 @@ export function ParkingScreen({navigation}: ParkingProps): React.JSX.Element {
                     <InfoRow label="Floor" value={item.floor} />
                     <InfoRow label="Period" value={`${item.startDate} ${item.startTime} - ${item.endDate} ${item.endTime}`} />
                     <View style={styles.rowActions}>
-                      <Button title="View" onPress={() => navigation.navigate('ParkingDetails', {reservationId: item.id})} variant="secondary" style={styles.smallAction} />
-                      <Button title="Edit" onPress={() => navigation.navigate('ParkingReserve', {floor: item.floor, spot: item.spot, reservationId: item.id})} variant="secondary" style={styles.smallAction} />
+                      <Button title="View" onPress={() => navigation.navigate('ParkingConfirmation', {reservationId: item.id})} variant="secondary" style={styles.smallAction} />
+                      <Button title="Edit" onPress={() => navigation.navigate('ParkingBooking', {floor: item.floor, spot: item.spot, reservationId: item.id})} variant="secondary" style={styles.smallAction} />
                       <Button title="Delete" onPress={() => deleteReservation(item.id)} variant="danger" style={styles.smallAction} />
                     </View>
                   </Card>
@@ -306,7 +306,7 @@ export function ParkingScreen({navigation}: ParkingProps): React.JSX.Element {
   );
 }
 
-export function ParkingReserveScreen({navigation, route}: ReserveProps): React.JSX.Element {
+export function ParkingBookingFlow({navigation, route}: ReserveProps): React.JSX.Element {
   const [startDate, setStartDate] = useState(formatToday());
   const [startTime, setStartTime] = useState('6:00 PM');
   const [endDate, setEndDate] = useState(formatToday());
@@ -416,7 +416,7 @@ export function ParkingReserveScreen({navigation, route}: ReserveProps): React.J
       ? saved.map(item => (item.id === route.params.reservationId ? reservation : item))
       : [...saved, reservation];
     await setStoredItem(storageKeys.parkingReservations, next);
-    navigation.replace('ParkingDetails', {reservationId: reservation.id});
+    navigation.replace('ParkingConfirmation', {reservationId: reservation.id});
   };
 
   return (
@@ -477,7 +477,7 @@ export function ParkingReserveScreen({navigation, route}: ReserveProps): React.J
   );
 }
 
-export function ParkingDetailsScreen({navigation, route}: DetailsProps): React.JSX.Element {
+export function ParkingConfirmationNote({navigation, route}: DetailsProps): React.JSX.Element {
   const [reservation, setReservation] = useState<ParkingReservation | null>(null);
 
   const load = useCallback(async () => {
@@ -542,7 +542,7 @@ export function ParkingDetailsScreen({navigation, route}: DetailsProps): React.J
       <Button
         title="Edit Parking Note"
         onPress={() =>
-          navigation.navigate('ParkingReserve', {
+          navigation.navigate('ParkingBooking', {
             floor: reservation.floor,
             spot: reservation.spot,
             reservationId: reservation.id,
