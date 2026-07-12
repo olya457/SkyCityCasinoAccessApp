@@ -278,7 +278,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = SkyCityCasinoAccessApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Sky City Casino Hotel Access";
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky City Casino Access App";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -290,7 +290,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.skycitycasino.accessapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cetyudikasner.veyfhjlpodc;
 				PRODUCT_NAME = SkyCityCasinoAccessApp;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -311,7 +311,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = SkyCityCasinoAccessApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Sky City Casino Hotel Access";
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky City Casino Access App";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -323,7 +323,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.skycitycasino.accessapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cetyudikasner.veyfhjlpodc;
 				PRODUCT_NAME = SkyCityCasinoAccessApp;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

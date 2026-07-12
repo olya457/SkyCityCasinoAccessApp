@@ -1,6 +1,6 @@
 workflows:
   sample-workflow:
-    name: Sky City Casino Hotel Access
+    name: Sky City Casino Access App
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
@@ -8,10 +8,10 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.skycitycasino.accessapp
+        bundle_identifier: com.cetyudikasner.veyfhjlpodc
       vars:
-        APP_STORE_APPLE_ID: 6788142428
-        BUNDLE_ID: 'com.skycitycasino.accessapp'
+        APP_STORE_APPLE_ID: 6790115251
+        BUNDLE_ID: 'com.cetyudikasner.veyfhjlpodc'
         XCODE_WORKSPACE: 'SkyCityCasinoAccessApp.xcworkspace'
         XCODE_SCHEME: 'SkyCityCasinoAccessApp'
     scripts:
